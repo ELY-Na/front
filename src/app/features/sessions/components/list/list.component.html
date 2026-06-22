@@ -4,7 +4,7 @@
       <mat-card-title class="m0">Rentals available</mat-card-title>
       <button *ngIf="user!.admin" mat-raised-button color="primary" routerLink="create">
         <mat-icon>add</mat-icon>
-        <span class="ml1">Create</span>
+        <span class="ml1 createButton">Create</span>
       </button>
     </mat-card-header>
     <div class="items mt2" fxLayout="row wrap" fxLayout.lt-md="column">
@@ -26,7 +26,7 @@
         <mat-card-actions>
           <button mat-raised-button color="primary" [routerLink]="['detail',session.id]">
             <mat-icon>search</mat-icon>
-            <span class="ml1">Detail</span>
+            <span class="ml1" [attr.data-testid]="'detail-btn-' + session.id">Detail</span>
           </button>
           <button *ngIf="user!.admin" mat-raised-button color="primary"
                   [routerLink]="['update',session.id]">
