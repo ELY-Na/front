@@ -9,6 +9,7 @@ describe('Login spec', () => {
         firstName: 'firstName',
         lastName: 'lastName',
         admin: true
+        // admin: false
       },
     })
 
@@ -22,6 +23,10 @@ describe('Login spec', () => {
     cy.get('input[formControlName=email]').type("yoga@studio.com")
     cy.get('input[formControlName=password]').type(`${"test!1234"}{enter}{enter}`)
 
-    cy.url().should('include', '/sessions')
+    // cy.get('input[formControlName=email]').type("titi@tititi.com")
+    // cy.get('input[formControlName=password]').type(`${"azertyuiop1234"}{enter}{enter}`)
+
+    cy.url().should('include', '/sessions') 
   })
+
 });
